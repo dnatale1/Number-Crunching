@@ -3,7 +3,7 @@
 #
 # Author: David Galilei Natale
 #
-# October 2026
+# November 2026
 #
 # I used PyTorch 2.6 and Python 3.10.
 #
@@ -40,52 +40,29 @@ U_active = torch.arange(10, (2535 * 2536 * 2537) * 10 + 1, 10, dtype=torch.int64
 # U_active shape: (B, K, N) -> The batch size 'B' must match! 
 # Currently, T_active has 2533 batches, while U_active has 2535 batches.
 
+import torch
+sum = 0
 
 # 1. Generate Tensor T
-
-T = torch.arange(10, (2637 * 2637 * 2637) * 10 + 1, 10, dtype=torch.int64).view(2637, 2637, 2637)
+T = torch.arange(10, (642 * 643 * 644 * 645) * 10 + 1, 10, dtype=torch.int64).view(642, 643, 644, 645)
 
 sum = 0
 
 # 2. Generate Tensor U
+U = torch.arange(10, (642 * 643 * 645 * 646) * 10 + 1, 10, dtype=torch.int64).view(642, 643, 645, 646)
 
-U = torch.arange(10, (2637 * 2637 * 2637) * 10 + 1, 10, dtype=torch.int64).view(2637, 2637, 2637)
-
-
-outFile1 = open('PYMATRIX13D', 'w')
-for m in T:
-	outFile1.write(str(m))
-outFile1.close()
-
-HighestValueMatrix1 = T.max()
-
-print ('Highest Value Matrix 1: ', HighestValueMatrix1)
-
-outFile2 = open('PYMATRIX23D', 'w')
-for n in U:
-	outFile2.write(str(n))
-outFile2.close()
-
-HighestValueMatrix2 = U.max()
-
-print ('Highest Value Matrix 2: ', HighestValueMatrix2)
+print (T.max())
+print (U.max())
 
 
 T = T.to(torch.double)
 U = U.to(torch.double)
 
-V = torch.bmm(T, U)
+V = torch.matmul(T, U)
+print (V.shape)
+torch.set_printoptions(precision = 27)
 
-torch.set_printoptions(precision = 25)
-
-outFile3 = open('PYMATRIXRESULT3D','w')
-for r in V:
-	outFile3.write(str(r))
-outFile3.close()
-
-HighestValue = V.max()
-
-print ('Highest Value: ', HighestValue)
+print (V.max())
 
 t2 = datetime.datetime.now()
 
@@ -99,4 +76,61 @@ print (t2 - t1)
 #Something to ponder for the future:
 #A single 2037X2037X2037 tensor using int64 requires 63GB of RAM. Running both T and U concurrently doubles this. 
 #If memory is depleted, allocate these as sparse tensors, use memory-mapped storage, or process them in smaller chunks.
-        
+____________________________________________________________________________________________________
+
+To compute V.max() without hitting the ~928 GB RAM ceiling, you can utilize 1D slice extraction.
+
+1. Computing V.max() Only (~14 KB RAM)
+Because V.max() is strictly the dot product of the final row of T and the final column of U, you do not need to allocate the 4D tensors at all. Generating only those two 1D vectors (245 elements & 246 elements) reduces memory usage from 928 GB to ~14 KB:
+
+import torch
+N = 242
+d0, d1, d2, d3, d4 = N, N + 1, N + 2, N + 3, N + 4
+
+# Calculate endpoints without allocating tensors
+t_max = 10 * d0 * d1 * d2 * d3
+u_max = 10 * d0 * d1 * d3 * d4
+
+# Generate only the last row of T (length 245) and last column of U (length 246)
+t_last_row = torch.arange(t_max - 10 * (d3 - 1), t_max + 1, 10, dtype=torch.float64)
+u_last_col = torch.arange(u_max - 10 * d4 * (d3 - 1), u_max + 1, 10 * d4, dtype=torch.float64)
+
+v_max = torch.dot(t_last_row, u_last_col)
+torch.set_printoptions(precision=23)
+print(v_max)      
+______________________________________________________________________________________________
+
+
+Computing the Full Tensor V in Chunks (~1.6 MB Peak RAM)
+
+If you actually need to compute every element of V (for example, to stream results to disk or compute aggregate statistics across the whole tensor), process the first dimension (N = 242) one slice at a time instead of materializing all 242 batches at once.
+This is known as chunked batching:
+
+import torch
+N = 342
+d0, d1, d2, d3, d4 = N, N + 1, N + 2, N + 3, N + 4
+
+t_batch_stride = 10 * d1 * d2 * d3
+u_batch_stride = 10 * d1 * d3 * d4
+
+global_v_max = torch.tensor(float('-inf'), dtype=torch.float64)
+
+# Iterate over the first dimension (342 steps) -> ~1.6 MB per iteration
+for i in range(d0):
+    t_start = 10 + i * t_batch_stride
+    T_chunk = torch.arange(
+        t_start, t_start + t_batch_stride, 10, dtype=torch.float64
+    ).view(d1, d2, d3)
+
+    u_start = 10 + i * u_batch_stride
+    U_chunk = torch.arange(
+        u_start, u_start + u_batch_stride, 10, dtype=torch.float64
+    ).view(d1, d3, d4)
+
+    V_chunk = torch.matmul(T_chunk, U_chunk)
+    
+    # Process V_chunk here (e.g., save to memory-mapped file or track metrics)
+    global_v_max = torch.maximum(global_v_max, V_chunk.max())
+
+torch.set_printoptions(precision=24)
+print(global_v_max)
