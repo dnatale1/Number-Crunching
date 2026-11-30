@@ -16,7 +16,7 @@
 #
 # I used PyTorch 2.6 and Python 3.10.
 #
-# The last entry in the PYMATRIXRESULT4D file is: 305,254,990,697,291,472,437,248.
+# The last entry in the PYMATRIXRESULT4D file is: 6,725,590,603,729,662,713,528,320.
 #                                                 
 # Ran on Jarvislabs.ai GPU Cloud Platform in India for 1 minute.
 
@@ -29,23 +29,23 @@ t1 = datetime.datetime.now()
 sum = 0
 
 # 1. Generate Tensor T
-T = torch.zeros((247, 247, 247, 247), dtype=torch.int64)
-elements_A = 242 * 243 * 244 * 245
+T = torch.zeros((347, 347, 347, 347), dtype=torch.int64)
+elements_A = 342 * 343 * 344 * 345
 
 # Create a flattened sequence [10, 20, 30, ...] and reshape it to fit the slice
-seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(242, 243, 244, 245)
-T[:242, :243, :244, :245] = seq_A
+seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(342, 343, 344, 345)
+T[:342, :343, :344, :345] = seq_A
 
 
 sum = 0
 
 # 2. Generate Tensor U
-U = torch.zeros((247, 247, 247, 247), dtype=torch.int64)
-elements_B = 242 * 243 * 245 * 246
+U = torch.zeros((347, 347, 347, 347), dtype=torch.int64)
+elements_B = 342 * 343 * 345 * 346
 
 # Create the sequence for B and reshape it to fit the slice
-seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(242, 243, 245, 246)
-U[:242, :243, :245, :246] = seq_B
+seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(342, 343, 345, 346)
+U[:342, :343, :345, :346] = seq_B
 
 
 outFile1 = open('PYMATRIX14D', 'w')
@@ -73,7 +73,7 @@ U = U.to(torch.double)
 V = torch.matmul(T, U)
 print (V.shape)
 
-torch.set_printoptions(precision = 23)
+torch.set_printoptions(precision = 24)
 
 outFile3 = open('PYMATRIXRESULT4D','w')
 for r in V:
