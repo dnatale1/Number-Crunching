@@ -3,11 +3,11 @@
 #
 # Author: David Galilei Natale
 #
-# November 2026
+# December 2026
 #
 # I used PyTorch 2.6 and Python 3.10.
 #
-# The last entry in the PYMATRIXRESULT3D file is: 187,450,402,368,360,503,840,866,304.
+# The last entry in the PYMATRIXRESULT3D file is: 237,002,388,413,944,122,629,423,104.
 #                                                 
 # Ran on Jarvislabs.ai GPU Cloud Platform in India for 2 minutes.
 
@@ -28,23 +28,23 @@ t1 = datetime.datetime.now()
 sum = 0
 
 # 1. Generate Tensor T
-T = torch.zeros((2937, 2937, 2937), dtype=torch.int64)
-elements_A = 2933 * 2934 * 2935
+T = torch.zeros((3037, 3037, 3037), dtype=torch.int64)
+elements_A = 3033 * 3034 * 3035
 
 # Create a flattened sequence [10, 20, 30, ...] and reshape it to fit the slice
-seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(2933, 2934, 2935)
-T[:2933, :2934, :2935] = seq_A
+seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(3033, 3034, 3035)
+T[:3033, :3034, :3035] = seq_A
 
 
 sum = 0
 
 # 2. Generate Tensor U
-U = torch.zeros((2937, 2937, 2937), dtype=torch.int64)
-elements_B = 2935 * 2936 * 2937
+U = torch.zeros((3037, 3037, 3037), dtype=torch.int64)
+elements_B = 3035 * 3036 * 3037
 
 # Create the sequence for B and reshape it to fit the slice
-seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(2935, 2936, 2937)
-U[:2935, :2936, :2937] = seq_B
+seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(3035, 3036, 3037)
+U[:3035, :3036, :3037] = seq_B
 
 
 #outFile1 = open('PYMATRIX13D', 'w')
