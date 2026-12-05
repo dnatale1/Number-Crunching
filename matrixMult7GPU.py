@@ -3,13 +3,17 @@
 #
 # Author: David Galilei Natale
 #
-# November 2026
+# December 2026
+#
+# This program multiplies two 2-dimensional matrices in tensor form.
+# The requirements are the number of columns in tensor1 must equal
+# the number of rows in tensor2.
 #
 # I used PyTorch 2.6 and Python 3.10.
 #
-# The last entry in the PYMATRIXRESULT file is: 829,874,249,641,917,521,774,772,224.
+# The last entry in the PYMATRIXRESULT file is: 1,934,099,309,813,491,182,191,247,360.
 #
-# Ran on Jarvislabs.ai GPU Cloud Platform in India for 10 minutes.
+# Ran on Jarvislabs.ai GPU Cloud Platform in India for 13 minutes.
 
 
 import torch
@@ -20,23 +24,23 @@ t1 = datetime.datetime.now()
 sum = 0
 
 # 1. Generate Tensor T
-T = torch.zeros((110667, 110667), dtype=torch.int64)
-elements_A = 110663 * 110664
+T = torch.zeros((131072, 131072), dtype=torch.int64)
+elements_A = 131068 * 131069
 
 # Create a flattened sequence [10, 20, 30, ...] and reshape it to fit the slice
-seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(110663, 110664)
-T[:110663, :110664] = seq_A
+seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(131068, 131069)
+T[:131068, :131069] = seq_A
 
 
 sum = 0
 
 # 2. Generate Tensor U
-U = torch.zeros((110667, 110667), dtype=torch.int64)
-elements_B = 110664 * 110667
+U = torch.zeros((131072, 131072), dtype=torch.int64)
+elements_B = 131069 * 131072
 
 # Create the sequence for B and reshape it to fit the slice
-seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(110664, 110667)
-U[:110664, :110667] = seq_B
+seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(131069, 131072)
+U[:131069, :131072] = seq_B
 
 
 outFile1 = open('PYMATRIX1', 'w')
@@ -62,7 +66,7 @@ U = U.to(torch.double)
 
 V = torch.mm(T, U)
 
-torch.set_printoptions(precision = 26)
+torch.set_printoptions(precision = 27)
 
 outFile3 = open('PYMATRIXRESULT','w')
 for r in V:
