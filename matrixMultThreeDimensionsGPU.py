@@ -7,9 +7,9 @@
 #
 # I used PyTorch 2.6 and Python 3.10.
 #
-# The last entry in the PYMATRIXRESULT3D file is: 237,002,388,413,944,122,629,423,104.
+# The last entry in the PYMATRIXRESULT3D file is: 297,382,978,986,853,435,296,448,512.
 #                                                 
-# Ran on Jarvislabs.ai GPU Cloud Platform in India for 2 minutes.
+# Ran on Jarvislabs.ai GPU Cloud Platform in India for 3 minutes.
 
 # My matrixMultThreeDimensions program where I was creating Python nested lists of 2037^3 or 8.5 billion elements, 
 # introduced massive memory overhead. 
@@ -28,23 +28,23 @@ t1 = datetime.datetime.now()
 sum = 0
 
 # 1. Generate Tensor T
-T = torch.zeros((3037, 3037, 3037), dtype=torch.int64)
-elements_A = 3033 * 3034 * 3035
+T = torch.zeros((3137, 3137, 3137), dtype=torch.int64)
+elements_A = 3133 * 3134 * 3135
 
 # Create a flattened sequence [10, 20, 30, ...] and reshape it to fit the slice
-seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(3033, 3034, 3035)
-T[:3033, :3034, :3035] = seq_A
+seq_A = torch.arange(10, elements_A * 10 + 1, 10, dtype=torch.int64).view(3133, 3134, 3135)
+T[:3133, :3134, :3135] = seq_A
 
 
 sum = 0
 
 # 2. Generate Tensor U
-U = torch.zeros((3037, 3037, 3037), dtype=torch.int64)
-elements_B = 3035 * 3036 * 3037
+U = torch.zeros((3137, 3137, 3137), dtype=torch.int64)
+elements_B = 3135 * 3136 * 3137
 
 # Create the sequence for B and reshape it to fit the slice
-seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(3035, 3036, 3037)
-U[:3035, :3036, :3037] = seq_B
+seq_B = torch.arange(10, elements_B * 10 + 1, 10, dtype=torch.int64).view(3135, 3136, 3137)
+U[:3135, :3136, :3137] = seq_B
 
 
 #outFile1 = open('PYMATRIX13D', 'w')
